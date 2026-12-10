@@ -111,3 +111,17 @@ func TestValidateProviderParametersSearchAPI(t *testing.T) {
 		t.Fatal("blank SearchApi API key was accepted")
 	}
 }
+
+func TestValidateProviderParametersTinyFish(t *testing.T) {
+	valid := types.WebSearchProviderParameters{APIKey: "tinyfish-test"}
+	if err := validateProviderParameters(types.WebSearchProviderTypeTinyFish, valid); err != nil {
+		t.Fatalf("valid TinyFish parameters rejected: %v", err)
+	}
+	if !isValidProviderType(types.WebSearchProviderTypeTinyFish) {
+		t.Fatal("TinyFish provider type is not accepted")
+	}
+	blank := types.WebSearchProviderParameters{APIKey: "   "}
+	if err := validateProviderParameters(types.WebSearchProviderTypeTinyFish, blank); err == nil {
+		t.Fatal("blank TinyFish API key was accepted")
+	}
+}

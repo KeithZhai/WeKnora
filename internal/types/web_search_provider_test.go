@@ -155,3 +155,21 @@ func TestGetWebSearchProviderTypesIncludesSearchAPI(t *testing.T) {
 		t.Fatalf("unexpected SearchApi metadata: %+v", searchAPI)
 	}
 }
+
+func TestGetWebSearchProviderTypesIncludesTinyFish(t *testing.T) {
+	var tinyFish *WebSearchProviderTypeInfo
+	providerTypes := GetWebSearchProviderTypes()
+	for i := range providerTypes {
+		if providerTypes[i].ID == string(WebSearchProviderTypeTinyFish) {
+			tinyFish = &providerTypes[i]
+			break
+		}
+	}
+	if tinyFish == nil {
+		t.Fatal("TinyFish provider type not found")
+	}
+	if !tinyFish.RequiresAPIKey || !tinyFish.SupportsProxy ||
+		tinyFish.RequiresEngineID || tinyFish.RequiresBaseURL {
+		t.Fatalf("unexpected TinyFish metadata: %+v", tinyFish)
+	}
+}

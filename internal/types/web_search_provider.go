@@ -32,6 +32,7 @@ const (
 	WebSearchProviderTypeSerply     WebSearchProviderType = "serply"
 	WebSearchProviderTypeDeepSeek   WebSearchProviderType = "deepseek"
 	WebSearchProviderTypeSearchAPI  WebSearchProviderType = "searchapi"
+	WebSearchProviderTypeTinyFish   WebSearchProviderType = "tinyfish"
 )
 
 // WebSearchProviderEntity represents a configured web search provider instance for a workspace.
@@ -390,6 +391,14 @@ func GetWebSearchProviderTypes() []WebSearchProviderTypeInfo {
 			SupportsProxy:  true,
 			Description:    "DeepSeek Search and Fetch (requires API key)",
 			DocsURL:        "https://api-docs.deepseek.com/api/search",
+		},
+		{
+			ID:             "tinyfish",
+			Name:           "TinyFish",
+			RequiresAPIKey: true,
+			SupportsProxy:  true,
+			Description:    "TinyFish Search and Fetch, pages read with JavaScript rendered (requires API key)",
+			DocsURL:        "https://docs.tinyfish.ai/tinysearch",
 		},
 	}
 }

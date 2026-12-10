@@ -132,7 +132,8 @@ func isValidProviderType(provider types.WebSearchProviderType) bool {
 		types.WebSearchProviderTypeBocha,
 		types.WebSearchProviderTypeSerply,
 		types.WebSearchProviderTypeDeepSeek,
-		types.WebSearchProviderTypeSearchAPI:
+		types.WebSearchProviderTypeSearchAPI,
+		types.WebSearchProviderTypeTinyFish:
 		return true
 	default:
 		return false
@@ -203,6 +204,10 @@ func validateProviderParameters(provider types.WebSearchProviderType, params typ
 		}
 	case types.WebSearchProviderTypeDeepSeek:
 		if err := infra_web_search.ValidateDeepSeekParameters(params); err != nil {
+			return err
+		}
+	case types.WebSearchProviderTypeTinyFish:
+		if err := infra_web_search.ValidateTinyFishParameters(params); err != nil {
 			return err
 		}
 	}
