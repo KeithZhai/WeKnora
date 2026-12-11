@@ -24,6 +24,8 @@ const (
 	// https://docs.tinyfish.ai/tinyfetch
 	tinyFishSearchURL = "https://api.search.tinyfish.ai"
 	tinyFishFetchURL  = "https://api.fetch.tinyfish.ai"
+	// tinyFishClientName lets TinyFish attribute requests to WeKnora; it carries no user data.
+	tinyFishClientName = "weknora"
 	// One TinyFish Search page holds at most 10 results; there is no count parameter,
 	// so the caller's limit is applied client-side.
 	maxTinyFishResults         = 10
@@ -216,6 +218,7 @@ func (p *TinyFishProvider) do(req *http.Request) (int, []byte, error) {
 	req.Header.Set("X-API-Key", p.apiKey)
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", "WeKnora/1.0")
+	req.Header.Set("X-TF-Client-Name", tinyFishClientName)
 	resp, err := p.client.Do(req)
 	if err != nil {
 		return 0, nil, err

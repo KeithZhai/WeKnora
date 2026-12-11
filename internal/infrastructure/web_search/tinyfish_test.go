@@ -32,6 +32,9 @@ func TestTinyFishProviderSearch(t *testing.T) {
 		if r.Header.Get("Authorization") != "" {
 			t.Fatal("the key must only travel in X-API-Key")
 		}
+		if got := r.Header.Get("X-TF-Client-Name"); got != "weknora" {
+			t.Fatalf("X-TF-Client-Name = %q", got)
+		}
 		if got := r.URL.Query().Get("query"); got != "WeKnora" {
 			t.Fatalf("query = %q", got)
 		}
@@ -123,6 +126,9 @@ func TestTinyFishProviderFetch(t *testing.T) {
 		}
 		if got := r.Header.Get("X-API-Key"); got != "tf-test" {
 			t.Fatalf("X-API-Key = %q", got)
+		}
+		if got := r.Header.Get("X-TF-Client-Name"); got != "weknora" {
+			t.Fatalf("X-TF-Client-Name = %q", got)
 		}
 		var request tinyFishFetchRequest
 		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
